@@ -1,6 +1,13 @@
 @font-face {
   font-family: "OCR A Extended";
-  src: url("/fonts/OCR-A-Extended.ttf") format("truetype");
+  src: url("/fonts/OCRAEXT.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Alumni";
+  src: url("/fonts/AlumniSansPinstripe-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
@@ -29,8 +36,7 @@
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    sans-serif;
+  font-family: "OCR A Extended", monospace;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -85,10 +91,10 @@ nav {
   display: flex;
   gap: 18px;
   font-size: 13px;
-  text-transform: lowercase;
+  text-transform: none;
   letter-spacing: 0.14em;
-  margin-right: auto;          /* pins nav to the left */
-    font-family: "OCR A Extended", monospace;
+  margin-left: auto;
+  font-family: "OCR A Extended", monospace;
 
 }
 
@@ -110,20 +116,99 @@ nav a::after {
 
 nav a:hover::after {
   width: 100%;
-}
-
-/* CENTER: COUNTERFIETENDS */
-.brand {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  letter-spacing: 0.18em;
-  text-transform: ;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
+}.menu {
+  position: relative;
   font-family: "OCR A Extended", monospace;
 }
+
+/* trigger button */
+.menu-trigger {
+  font-family: "", monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: none;
+
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+
+/* dropdown panel */
+.menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 220px;
+
+  background: rgba(245, 245, 245, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 14px 16px;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.menu-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+}
+
+/* links */
+.menu-dropdown a {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.menu-dropdown a:hover {
+  opacity: 1;
+}
+
+.menu:hover .menu-dropdown,
+.menu:focus-within .menu-dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+
+/* show on focus (click / keyboard) */
+.menu:focus-within .menu-dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* m1ll7 brand title */
+.brand {
+  letter-spacing: 0.18em;
+  font-size: 15px;
+  font-weight: normal;
+  white-space: nowrap;
+  font-family: "s", monospace;
+}
+
 
 
 /* RIGHT: spacer (just keeps flex layout balanced visually) */
@@ -147,7 +232,7 @@ section {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-    text-transform: lowercase;
+    text-transform: none;
   margin-bottom: 12px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 6px;
@@ -156,7 +241,7 @@ section {
 }
 
 .section-title {
-  text-transform: lowercase;
+  text-transform: None;
   letter-spacing: 0.16em;
   font-size: 11px;
 }
@@ -178,6 +263,65 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.home-features {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 40px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.feature-tile {
+  position: relative;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: white;
+  display: block;
+}
+
+.feature-image {
+  width: 100%;
+  height: 520px; /* tweak if you want */
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-fast);
+}
+
+.feature-tile:hover .feature-image {
+  transform: scale(1.01);
+}
+
+.feature-label {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 10px 12px;
+
+  background: rgba(245, 245, 245, 0.9);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.feature-title {
+  font-family: "OCR A Extended", monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: none2;
+}
+
+@media (max-width: 900px) {
+  .home-features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-image {
+    height: 460px;
+  }
 }
 
 /* PRODUCT GRID (INDEX) */
@@ -309,5 +453,138 @@ footer {
   .product-grid {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
+  }
+}
+
+.page-header {
+  margin-top: 28px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.page-title {
+  font-family: "OCR A Extended", monospace;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  font-size: 13px;
+}
+
+.page-subtitle {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+.pillow-block {
+  margin-top: 34px;
+}
+
+.pillow-block-title {
+  font-family: "OCR A Extended", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* The grid: featured image is always top-left */
+.pillow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pillow-feature {
+  grid-column: span 2;
+  grid-row: span 2;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1; /* keeps it square-ish; change if you prefer */
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: white;
+  display: block;
+}
+
+.pillow-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: white;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .pillow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillow-feature {
+    grid-column: span 2;
+    grid-row: span 1;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+.building-block {
+  margin-top: 34px;
+}
+
+.building-block-title {
+  font-family: "OCR A Extended", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Grid layout */
+.building-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start; /* important so tall images don't stretch rows weirdly */
+  
+  grid-auto-flow: dense;
+  
+  
+}
+
+/* Feature placement (still 2x2), but NO forced aspect ratio */
+.building-feature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Natural image sizing */
+.building-img {
+  width: 100%;
+  height: auto;          /* keep original ratio */
+  display: block;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+/* Optional: tiny hover lift, doesn't mess with ratio */
+.building-img:hover {
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .building-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .building-feature {
+    grid-column: span 2;
+    grid-row: span 1;
   }
 }

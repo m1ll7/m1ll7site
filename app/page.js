@@ -3,69 +3,77 @@
 export default function HomePage() {
   return (
     <div className="page">
-  <header>
+<header>
   <div className="header-inner">
-    <nav>
-      <a href="#shop">Index</a>
-    </nav>
+    <div className="brand">M1ll7 Studio</div>
 
-    <div className="brand">counterfeitends</div>
+    <nav className="menu">
+  <button className="menu-trigger">
+    Menu
+  </button>
 
-    {/* empty spacer to balance the grid */}
-    <div className="header-spacer" />
+  <div className="menu-dropdown">
+    <a href="/projects">Projects</a>
+    {/*<a href="/fundraising">Fundraising</a>
+    <a href="/extras">Extras</a>
+    <a href="/boards">Public message board</a>*/}
+  </div>
+</nav>
+
   </div>
 </header>
 
 
 
+
       <main>
-        {/* FULLSCREEN HERO MEDIA (video) */}
-        <section id="home-hero" className="hero-media">
-          <video
-            className="hero-video"
-            src="/hero.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
-        </section>
+        {/* homepage intro image */}
+         <section id="home-hero" className="hero-media">
+    <img
+      className="hero-image"
+      src="/home/pillowcin.jpg"
+      alt="Hero should be here"
+    />
+  </section>
+
+  {/* FEATURE LINKS */}
+<section className="home-features">
+  <a href="/pillows" className="feature-tile">
+    <img
+      src="/home/dualpillows.jpg"
+      alt="Pillows collection"
+      className="feature-image"
+    />
+    <div className="feature-label">
+      <div className="feature-title">Pillows</div>
+    </div>
+  </a>
+
+  <a href="/building" className="feature-tile">
+    <img
+      src="/home/city2.jpg"
+      alt="Paper Building"
+      className="feature-image"
+    />
+    <div className="feature-label">
+      <div className="feature-title">Building</div>
+    </div>
+  </a>
+</section>
+
 
         <div className="shell">
           {/* SHOP / INDEX SECTION ONLY */}
-          <section id="shop">
-            <div className="section-header">
-              <div className="section-title">Index</div>
-            </div>
-
-            <div className="product-grid">
-              {/* Duplicate / edit these cards as you add real images + names + prices */}
-<a
-  href="https://buy.stripe.com/dRm8wP2RMbha3EHdvzaAw01"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="product-link"
->
-              <article className="product-card">
-                <img src="/products/jadenimage2.jpg" alt="Flair Liner Jacket" className="product-image" />
-                <div className="product-name">Flair Liner Jacket</div>
-                <div className="product-meta">
-                  <span className="product-tag"></span>
-                  <span>$800</span>
-                </div>
-              </article>
-</a>
-       
-            </div>
-          </section>
+          
         </div>
       </main>
 
     <footer>
   <div className="footer-inner">
-    <div className="footer-left">© Counterfeitends Studio</div>
+    <div className="footer-left">m1ll7 Tech Designs</div>
+    <div className="footer-middle">milly.tech@outlook.com</div>
     <a
-  href="https://www.instagram.com/counterfeitends"
+  href="https://www.instagram.com/m1ll7y/"
   className="footer-right"
   target="_blank"
   rel="noopener noreferrer"

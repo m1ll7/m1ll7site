@@ -2,8 +2,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Counterfeitends",
-  description: "Counterfeitends — index.",
+  title: "M1ll7 Studio",
+  description: "Milly's Studio Home",
 };
 
 export default function RootLayout({ children }) {
