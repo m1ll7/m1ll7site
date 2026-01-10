@@ -69,6 +69,7 @@ export default function HomePage() {
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                 />
 
                 {/* Mobile video */}
@@ -81,6 +82,7 @@ export default function HomePage() {
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                 />
               </>
             ) : (

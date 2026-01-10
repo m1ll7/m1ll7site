@@ -272,21 +272,7 @@ section {
   height: 100%;
 }
 
-/* Default: desktop */
-.hero-video-fallback {
-  display: none;
-}
 
-/* Mobile override */
-@media (max-width: 768px) {
-  .hero-video {
-    display: none;
-  }
-
-  .hero-video-fallback {
-    display: block;
-  }
-}
 
 /* Default: desktop */
 .hero-video-mobile {
