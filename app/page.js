@@ -51,6 +51,26 @@ export default function HomePage() {
     }
   }, [index]);
 
+// Resume video when returning to the video slide (mobile browsers need this)
+useEffect(() => {
+  if (slides[index]?.type !== "video") return;
+
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const v = isMobile ? mobileVideoRef.current : desktopVideoRef.current;
+  if (!v) return;
+
+  try {
+    // ensure these are set (some browsers are picky)
+    v.muted = true;
+    v.playsInline = true;
+
+    // try to play (may silently fail if browser blocks it)
+    const p = v.play();
+    if (p?.catch) p.catch(() => {});
+  } catch {}
+}, [index, slides]);
+
+
   return (
     <div className="page">
       <main>
