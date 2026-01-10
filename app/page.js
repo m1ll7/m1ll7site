@@ -3,28 +3,6 @@
 export default function HomePage() {
   return (
     <div className="page">
-<header>
-  <div className="header-inner">
-    <div className="brand">M1ll7 Studio</div>
-
-    <nav className="menu">
-  <button className="menu-trigger">
-    Menu
-  </button>
-
-  <div className="menu-dropdown">
-    <a href="/projects">Projects</a>
-    {/*<a href="/fundraising">Fundraising</a>
-    <a href="/extras">Extras</a>
-    <a href="/boards">Public message board</a>*/}
-  </div>
-</nav>
-
-  </div>
-</header>
-
-
-
 
       <main>
         {/* homepage intro image */}
@@ -37,7 +15,8 @@ export default function HomePage() {
   </section>
 
   {/* FEATURE LINKS */}
-<section className="home-features">
+<section id="projects" className="home-features">
+
   <a href="/pillows" className="feature-tile">
     <img
       src="/home/dualpillows.jpg"
@@ -51,7 +30,7 @@ export default function HomePage() {
 
   <a href="/building" className="feature-tile">
     <img
-      src="/home/city2.jpg"
+      src="/home/city3.jpg"
       alt="Paper Building"
       className="feature-image"
     />

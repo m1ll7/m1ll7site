@@ -61,18 +61,15 @@ a {
   padding: 16px var(--gutter) 40px;
 }
 
-/* HEADER / NAV */
-
-/* HEADER / NAV */
-
 header {
   border-bottom: 1px solid var(--border);
-  position: sticky;
+  position: relative;
   top: 0;
   backdrop-filter: blur(6px);
   background-color: rgba(245, 245, 245, 0.9);
-  z-index: 10;
+  z-index: 99999;
 }
+
 
 .header-inner {
   width: 100%;
@@ -140,6 +137,7 @@ nav a:hover::after {
 /* dropdown panel */
 .menu-dropdown {
   position: absolute;
+   z-index: 100000;
   right: 0;
   top: calc(100% + 10px);
   min-width: 220px;
@@ -222,10 +220,12 @@ nav a:hover::after {
 
 main {
   flex: 1;
+  position: relative;
 }
 
 section {
   margin-top: 32px;
+  position: relative;
 }
 
 .section-header {
@@ -457,25 +457,30 @@ footer {
 }
 
 .page-header {
-  margin-top: 28px;
+  margin-top: 1px;
   margin-bottom: 18px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 10px;
+  padding-top: 10px;
+    position: sticky;
+    z-index: 1;
 }
 
 .page-title {
   font-family: "OCR A Extended", monospace;
   letter-spacing: 0.16em;
-  text-transform: lowercase;
+  text-transform: none;
   font-size: 13px;
+  position: relative;
 }
 
 .page-subtitle {
   margin-top: 8px;
   font-size: 11px;
   letter-spacing: 0.12em;
-  text-transform: lowercase;
+  text-transform: none;
   color: var(--muted);
+  position: relative;
 }
 
 .pillow-block {
@@ -588,3 +593,62 @@ footer {
     grid-row: span 1;
   }
 }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  cursor: default;
+
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: default;
+
+  animation: lightbox-fade 180ms ease-out;
+}
+
+.lightbox-image {
+  max-width: 92vw;
+  max-height: 92vh;
+  cursor: default;
+
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  cursor: default;
+
+  animation: lightbox-zoom 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* fade background */
+@keyframes lightbox-fade {
+  from {
+    background: rgba(0, 0, 0, 0);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* scale + fade image */
+@keyframes lightbox-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+

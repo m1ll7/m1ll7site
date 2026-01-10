@@ -1,5 +1,6 @@
 // app/layout.js
 import "./globals.css";
+import SiteHeader from "./components/SiteHeader";
 
 export const metadata = {
   title: "M1ll7 Studio",
@@ -9,7 +10,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div className="page">
+          <SiteHeader />
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
