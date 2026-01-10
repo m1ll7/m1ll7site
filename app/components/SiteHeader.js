@@ -5,7 +5,7 @@ export default function SiteHeader() {
     <header>
       <div className="header-inner">
         <a href="/" className="brand">
-          M1ll7 Studio
+          M1ll7tech Studio
         </a>
 
         <nav className="menu">

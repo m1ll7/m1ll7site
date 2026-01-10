@@ -47,19 +47,27 @@ export default function HomePage() {
           {/* Slide viewport */}
           <div className="hero-carousel-viewport">
             {slides[index].type === "video" ? (
-              <video
-                ref={videoRef}
-                className="hero-image"
-                src={slides[index].src}
-                poster={slides[index].poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-              />
-            ) : (
-              <img className="hero-image" src={slides[index].src} alt={slides[index].alt} />
-            )}
+  <>
+    <video
+      ref={videoRef}
+      className="hero-image hero-video"
+      src={slides[index].src}
+      poster={slides[index].poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+    />
+    <img
+      className="hero-image hero-video-fallback"
+      src="/home/pillowcin-mobile.jpg"
+      alt="Homepage image mobile"
+    />
+  </>
+) : (
+  <img className="hero-image" src={slides[index].src} alt={slides[index].alt} />
+)}
+
 
             {/* Arrow controls */}
             <button
