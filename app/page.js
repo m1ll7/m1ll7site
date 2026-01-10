@@ -5,12 +5,21 @@ import { useEffect, useRef, useState } from "react";
 
 export default function HomePage() {
   const slides = [
-    { type: "video", src: "/home/hero.mp4", poster: "/home/pillowcin.jpg", label: "Video" },
+    {
+      type: "video",
+      desktopSrc: "/home/hero-desktop.mp4",
+      mobileSrc: "/home/hero-mobile.mp4",
+      poster: "/home/pillowcin.jpg",
+      label: "Video",
+    },
     { type: "image", src: "/home/pillowcin.jpg", alt: "Homepage cinematic image", label: "Image" },
   ];
 
   const [index, setIndex] = useState(0);
-  const videoRef = useRef(null);
+
+  // refs for both videos
+  const desktopVideoRef = useRef(null);
+  const mobileVideoRef = useRef(null);
 
   const prev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
   const next = () => setIndex((i) => (i + 1) % slides.length);
@@ -26,16 +35,19 @@ export default function HomePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Pause video when leaving it
+  // Pause videos when leaving the video slide
   useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
+    const d = desktopVideoRef.current;
+    const m = mobileVideoRef.current;
 
     if (slides[index]?.type !== "video") {
-      try {
-        vid.pause();
-        vid.currentTime = 0;
-      } catch {}
+      for (const v of [d, m]) {
+        if (!v) continue;
+        try {
+          v.pause();
+          v.currentTime = 0;
+        } catch {}
+      }
     }
   }, [index]);
 
@@ -44,30 +56,36 @@ export default function HomePage() {
       <main>
         {/* HERO MEDIA CAROUSEL */}
         <section id="home-hero" className="hero-media hero-carousel">
-          {/* Slide viewport */}
           <div className="hero-carousel-viewport">
             {slides[index].type === "video" ? (
-  <>
-    <video
-      ref={videoRef}
-      className="hero-image hero-video"
-      src={slides[index].src}
-      poster={slides[index].poster}
-      autoPlay
-      muted
-      loop
-      playsInline
-    />
-    <img
-      className="hero-image hero-video-fallback"
-      src="/home/pillowcin-mobile.jpg"
-      alt="Homepage image mobile"
-    />
-  </>
-) : (
-  <img className="hero-image" src={slides[index].src} alt={slides[index].alt} />
-)}
+              <>
+                {/* Desktop video */}
+                <video
+                  ref={desktopVideoRef}
+                  className="hero-image hero-video-desktop"
+                  src={slides[index].desktopSrc}
+                  poster={slides[index].poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
 
+                {/* Mobile video */}
+                <video
+                  ref={mobileVideoRef}
+                  className="hero-image hero-video-mobile"
+                  src={slides[index].mobileSrc}
+                  poster={slides[index].poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
+              </>
+            ) : (
+              <img className="hero-image" src={slides[index].src} alt={slides[index].alt} />
+            )}
 
             {/* Arrow controls */}
             <button
@@ -87,7 +105,7 @@ export default function HomePage() {
               ›
             </button>
 
-            {/* Dots (optional but nice) */}
+            {/* Dots */}
             <div className="hero-dots" aria-label="Hero media navigation">
               {slides.map((s, i) => (
                 <button

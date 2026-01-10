@@ -288,6 +288,21 @@ section {
   }
 }
 
+/* Default: desktop */
+.hero-video-mobile {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-video-desktop {
+    display: none;
+  }
+  .hero-video-mobile {
+    display: block;
+  }
+}
+
 .hero-arrow {
   position: absolute;
   top: 50%;
