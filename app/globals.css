@@ -265,6 +265,58 @@ section {
   object-fit: cover;
 }
 
+/* Hero carousel controls (keeps your existing hero-media/hero-image behavior) */
+.hero-carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  border: 0;
+  background: rgba(0, 0, 0, 0);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.hero-arrow-left { left: 16px; }
+.hero-arrow-right { right: 16px; }
+
+.hero-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.hero-dot.is-active {
+  background: rgba(255, 255, 255, 0.95);
+}
+
 .home-features {
   width: 100%;
   max-width: var(--max-width);
