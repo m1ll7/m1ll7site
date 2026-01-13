@@ -20,7 +20,7 @@ export default function PillowsPage() {
       <header className="page-header">
         <div className="page-title">Pillows</div>
         <div className="page-subtitle">
-          Five pillows derived from a painting called The Red Moon Star.  Originally released as 'Painting Fabrics: Red Moon Star' under Counterfeitends, each pillow shows a variation of the same figure, with the star recurring across the collection. Hand sewn, constructed from cactus leather.
+         Five Pillows. Each pillow shows a variation of the same figure. Hand sewn, made from cactus leather.
         </div>
       </header>
 
